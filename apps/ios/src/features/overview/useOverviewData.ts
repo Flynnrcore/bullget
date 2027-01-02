@@ -60,7 +60,6 @@ export function useOverviewData(householdId: string | null): OverviewData {
       setLoading(true);
       setError(null);
       const now = new Date();
-      const previousStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
       const sixMonthsStart = new Date(now.getFullYear(), now.getMonth() - 5, 1);
 
       const [accountResult, transactionResult] = await Promise.all([
