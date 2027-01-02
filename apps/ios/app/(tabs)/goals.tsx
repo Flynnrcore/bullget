@@ -83,7 +83,9 @@ export default function GoalsScreen() {
         .single(),
       supabase
         .from('savings_goals')
-        .select('id, name, target_amount, current_amount, currency, target_date, created_by, account_id')
+        .select(
+          'id, name, target_amount, current_amount, currency, target_date, created_by, account_id',
+        )
         .eq('household_id', activeHouseholdId)
         .order('created_at', { ascending: false }),
       supabase
@@ -104,7 +106,10 @@ export default function GoalsScreen() {
       if (current.accountId) return current;
       const availableCurrencies = new Set((accountsResult.data ?? []).map((item) => item.currency));
       if (availableCurrencies.has(current.currency)) return current;
-      return { ...current, currency: (accountsResult.data?.[0]?.currency as string | undefined) ?? 'RUB' };
+      return {
+        ...current,
+        currency: (accountsResult.data?.[0]?.currency as string | undefined) ?? 'RUB',
+      };
     });
   }, [activeHouseholdId, user]);
 
@@ -168,8 +173,14 @@ export default function GoalsScreen() {
     }
     const target = Number(form.targetAmount.replace(',', '.'));
     const current = Number(form.currentAmount.replace(',', '.'));
-    if (!form.name.trim() || !Number.isFinite(target) || target <= 0 ||
-      !Number.isFinite(current) || current < 0 || (!form.accountId && current > target)) {
+    if (
+      !form.name.trim() ||
+      !Number.isFinite(target) ||
+      target <= 0 ||
+      !Number.isFinite(current) ||
+      current < 0 ||
+      (!form.accountId && current > target)
+    ) {
       setError('Проверьте название и суммы: накоплено не может быть больше целевой суммы.');
       return;
     }
@@ -216,24 +227,31 @@ export default function GoalsScreen() {
   };
 
   const deleteGoal = (goal: Goal) => {
-    Alert.alert('Удалить цель накоплений?', `Цель «${goal.name}» будет удалена. Это действие нельзя отменить.`, [
-      { text: 'Отмена', style: 'cancel' },
-      {
-        text: 'Удалить',
-        style: 'destructive',
-        onPress: () => {
-          void (async () => {
-            const { error: deleteError } = await supabase.from('savings_goals').delete().eq('id', goal.id);
-            if (deleteError) {
-              setError(getMobileErrorMessage(deleteError));
-              return;
-            }
-            if (editingId === goal.id) resetForm();
-            setRevision((value) => value + 1);
-          })();
+    Alert.alert(
+      'Удалить цель накоплений?',
+      `Цель «${goal.name}» будет удалена. Это действие нельзя отменить.`,
+      [
+        { text: 'Отмена', style: 'cancel' },
+        {
+          text: 'Удалить',
+          style: 'destructive',
+          onPress: () => {
+            void (async () => {
+              const { error: deleteError } = await supabase
+                .from('savings_goals')
+                .delete()
+                .eq('id', goal.id);
+              if (deleteError) {
+                setError(getMobileErrorMessage(deleteError));
+                return;
+              }
+              if (editingId === goal.id) resetForm();
+              setRevision((value) => value + 1);
+            })();
+          },
         },
-      },
-    ]);
+      ],
+    );
   };
 
   return (
@@ -241,19 +259,29 @@ export default function GoalsScreen() {
       <View style={styles.header}>
         <Text style={styles.eyebrow}>Накопления</Text>
         <Text style={styles.title}>Цели</Text>
-        <Text style={styles.subtitle}>Отслеживайте прогресс и приближайтесь к важным покупкам и планам.</Text>
+        <Text style={styles.subtitle}>
+          Отслеживайте прогресс и приближайтесь к важным покупкам и планам.
+        </Text>
       </View>
 
       <ScrollView
         nestedScrollEnabled
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={colors.accent} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => void refresh()}
+            tintColor={colors.accent}
+          />
+        }
         contentContainerStyle={styles.content}
       >
         {error ? (
           <View style={styles.errorCard}>
             <Text style={styles.errorText}>{error}</Text>
-            <Pressable onPress={() => setError(null)}><Text style={styles.dismiss}>Скрыть</Text></Pressable>
+            <Pressable onPress={() => setError(null)}>
+              <Text style={styles.dismiss}>Скрыть</Text>
+            </Pressable>
           </View>
         ) : null}
 
@@ -285,20 +313,33 @@ export default function GoalsScreen() {
           />
           <Text style={styles.label}>Счёт для накопления</Text>
           <View style={styles.choices}>
-            <Choice active={!form.accountId} label="Без привязки" onPress={() => updateForm({ accountId: '', currentAmount: '0' })} />
+            <Choice
+              active={!form.accountId}
+              label="Без привязки"
+              onPress={() => updateForm({ accountId: '', currentAmount: '0' })}
+            />
             {availableAccounts.map((account) => (
               <Choice
                 key={account.id}
                 active={form.accountId === account.id}
                 label={account.name}
-                onPress={() => updateForm({ accountId: account.id, currency: account.currency, currentAmount: String(Math.max(Number(account.balance), 0)) })}
+                onPress={() =>
+                  updateForm({
+                    accountId: account.id,
+                    currency: account.currency,
+                    currentAmount: String(Math.max(Number(account.balance), 0)),
+                  })
+                }
               />
             ))}
           </View>
           {form.accountId ? (
             <View style={styles.linkedHint}>
               <Text style={styles.linkedHintText}>
-                Прогресс рассчитывается автоматически по балансу счёта «{linkedAccount?.name ?? 'Счёт'}» ({money(Math.max(Number(linkedAccount?.balance ?? 0), 0), form.currency)}). Используйте отдельный счёт для этой цели.
+                Прогресс рассчитывается автоматически по балансу счёта «
+                {linkedAccount?.name ?? 'Счёт'}» (
+                {money(Math.max(Number(linkedAccount?.balance ?? 0), 0), form.currency)}).
+                Используйте отдельный счёт для этой цели.
               </Text>
             </View>
           ) : (
@@ -313,7 +354,12 @@ export default function GoalsScreen() {
               <Text style={styles.label}>Валюта</Text>
               <View style={styles.choices}>
                 {[...new Set(['RUB', ...accounts.map((item) => item.currency)])].map((currency) => (
-                  <Choice key={currency} active={form.currency === currency} label={currency} onPress={() => updateForm({ currency, accountId: '' })} />
+                  <Choice
+                    key={currency}
+                    active={form.currency === currency}
+                    label={currency}
+                    onPress={() => updateForm({ currency, accountId: '' })}
+                  />
                 ))}
               </View>
             </>
@@ -327,10 +373,24 @@ export default function GoalsScreen() {
             style={styles.input}
           />
           <View style={styles.actions}>
-            <Pressable disabled={saving} onPress={() => void saveGoal()} style={[styles.primaryButton, saving && styles.disabled]}>
-              {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>{editingId ? 'Сохранить' : 'Добавить цель'}</Text>}
+            <Pressable
+              disabled={saving}
+              onPress={() => void saveGoal()}
+              style={[styles.primaryButton, saving && styles.disabled]}
+            >
+              {saving ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.primaryButtonText}>
+                  {editingId ? 'Сохранить' : 'Добавить цель'}
+                </Text>
+              )}
             </Pressable>
-            {editingId ? <Pressable disabled={saving} onPress={resetForm} style={styles.cancelButton}><Text style={styles.cancelText}>Отмена</Text></Pressable> : null}
+            {editingId ? (
+              <Pressable disabled={saving} onPress={resetForm} style={styles.cancelButton}>
+                <Text style={styles.cancelText}>Отмена</Text>
+              </Pressable>
+            ) : null}
           </View>
         </View>
 
@@ -343,43 +403,71 @@ export default function GoalsScreen() {
         ) : goals.length === 0 ? (
           <View style={styles.emptyCard}>
             <Text style={styles.emptyTitle}>Целей пока нет</Text>
-            <Text style={styles.muted}>Создайте первую — например, на отпуск или крупную покупку.</Text>
+            <Text style={styles.muted}>
+              Создайте первую — например, на отпуск или крупную покупку.
+            </Text>
           </View>
-        ) : goals.map((goal) => {
-          const progress = Math.min(100, Math.max(0, (Number(goal.current_amount) / Number(goal.target_amount)) * 100));
-          const account = accounts.find((item) => item.id === goal.account_id);
-          const canEdit = isHouseholdOwner || goal.created_by === user?.id;
-          return (
-            <View key={goal.id} style={styles.goalCard}>
-              <View style={styles.goalTop}>
-                <View style={styles.goalHeading}>
-                  <Text style={styles.goalName}>{goal.name}</Text>
-                  {goal.target_date ? <Text style={styles.muted}>Цель: {new Date(`${goal.target_date}T00:00:00`).toLocaleDateString('ru-RU')}</Text> : null}
-                  {goal.account_id ? <Text style={styles.muted}>Счёт: {account?.name ?? 'Привязанный счёт'}</Text> : null}
-                </View>
-                {canEdit ? (
-                  <View style={styles.goalActions}>
-                    <Pressable onPress={() => editGoal(goal)}><Text style={styles.link}>Изменить</Text></Pressable>
-                    <Pressable onPress={() => deleteGoal(goal)}><Text style={styles.deleteText}>Удалить</Text></Pressable>
+        ) : (
+          goals.map((goal) => {
+            const progress = Math.min(
+              100,
+              Math.max(0, (Number(goal.current_amount) / Number(goal.target_amount)) * 100),
+            );
+            const account = accounts.find((item) => item.id === goal.account_id);
+            const canEdit = isHouseholdOwner || goal.created_by === user?.id;
+            return (
+              <View key={goal.id} style={styles.goalCard}>
+                <View style={styles.goalTop}>
+                  <View style={styles.goalHeading}>
+                    <Text style={styles.goalName}>{goal.name}</Text>
+                    {goal.target_date ? (
+                      <Text style={styles.muted}>
+                        Цель: {new Date(`${goal.target_date}T00:00:00`).toLocaleDateString('ru-RU')}
+                      </Text>
+                    ) : null}
+                    {goal.account_id ? (
+                      <Text style={styles.muted}>Счёт: {account?.name ?? 'Привязанный счёт'}</Text>
+                    ) : null}
                   </View>
-                ) : null}
+                  {canEdit ? (
+                    <View style={styles.goalActions}>
+                      <Pressable onPress={() => editGoal(goal)}>
+                        <Text style={styles.link}>Изменить</Text>
+                      </Pressable>
+                      <Pressable onPress={() => deleteGoal(goal)}>
+                        <Text style={styles.deleteText}>Удалить</Text>
+                      </Pressable>
+                    </View>
+                  ) : null}
+                </View>
+                <View style={styles.progressTrack}>
+                  <View style={[styles.progressFill, { width: `${progress}%` }]} />
+                </View>
+                <View style={styles.goalBottom}>
+                  <Text style={styles.goalAmount}>
+                    {money(Number(goal.current_amount), goal.currency)} из{' '}
+                    {money(Number(goal.target_amount), goal.currency)}
+                  </Text>
+                  <Text style={styles.progressLabel}>{Math.round(progress)}%</Text>
+                </View>
               </View>
-              <View style={styles.progressTrack}>
-                <View style={[styles.progressFill, { width: `${progress}%` }]} />
-              </View>
-              <View style={styles.goalBottom}>
-                <Text style={styles.goalAmount}>{money(Number(goal.current_amount), goal.currency)} из {money(Number(goal.target_amount), goal.currency)}</Text>
-                <Text style={styles.progressLabel}>{Math.round(progress)}%</Text>
-              </View>
-            </View>
-          );
-        })}
+            );
+          })
+        )}
       </ScrollView>
     </Page>
   );
 }
 
-function Choice({ active, label, onPress }: { active: boolean; label: string; onPress: () => void }) {
+function Choice({
+  active,
+  label,
+  onPress,
+}: {
+  active: boolean;
+  label: string;
+  onPress: () => void;
+}) {
   return (
     <Pressable onPress={onPress} style={[styles.choice, active && styles.choiceActive]}>
       <Text style={[styles.choiceText, active && styles.choiceTextActive]}>{label}</Text>
@@ -393,40 +481,115 @@ const styles = StyleSheet.create({
   title: { color: colors.text, fontSize: 28, fontWeight: '800', marginTop: 7 },
   subtitle: { color: colors.textSecondary, fontSize: 13, lineHeight: 19, marginTop: 6 },
   content: { paddingBottom: spacing.xl, gap: 12 },
-  totalCard: { backgroundColor: colors.surface, borderRadius: 15, padding: spacing.md, borderWidth: 1, borderColor: colors.border, gap: 4 },
+  totalCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 15,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    gap: 4,
+  },
   totalAmount: { color: colors.text, fontSize: 21, fontWeight: '800' },
-  formCard: { backgroundColor: colors.surface, borderRadius: 17, padding: spacing.md, borderWidth: 1, borderColor: colors.border, gap: 5 },
+  formCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 17,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    gap: 5,
+  },
   sectionTitle: { color: colors.text, fontSize: 17, fontWeight: '800', marginBottom: 5 },
   label: { color: colors.textSecondary, fontSize: 12, fontWeight: '700', marginTop: 7 },
-  input: { backgroundColor: colors.background, borderColor: colors.border, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, color: colors.text, fontSize: 14 },
+  input: {
+    backgroundColor: colors.background,
+    borderColor: colors.border,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    color: colors.text,
+    fontSize: 14,
+  },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginVertical: 4 },
-  choice: { backgroundColor: colors.background, borderColor: colors.border, borderWidth: 1, borderRadius: 9, paddingHorizontal: 10, paddingVertical: 9 },
+  choice: {
+    backgroundColor: colors.background,
+    borderColor: colors.border,
+    borderWidth: 1,
+    borderRadius: 9,
+    paddingHorizontal: 10,
+    paddingVertical: 9,
+  },
   choiceActive: { backgroundColor: colors.surfaceMuted, borderColor: colors.accent },
   choiceText: { color: colors.textSecondary, fontSize: 12, fontWeight: '700' },
   choiceTextActive: { color: colors.accent },
-  linkedHint: { backgroundColor: colors.surfaceMuted, borderRadius: 10, padding: 11, marginVertical: 5 },
+  linkedHint: {
+    backgroundColor: colors.surfaceMuted,
+    borderRadius: 10,
+    padding: 11,
+    marginVertical: 5,
+  },
   linkedHintText: { color: colors.accent, fontSize: 12, lineHeight: 18 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 9, marginTop: 9 },
-  primaryButton: { backgroundColor: colors.accent, borderRadius: 10, paddingHorizontal: 15, paddingVertical: 12, minWidth: 140, alignItems: 'center' },
+  primaryButton: {
+    backgroundColor: colors.accent,
+    borderRadius: 10,
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+    minWidth: 140,
+    alignItems: 'center',
+  },
   primaryButtonText: { color: '#fff', fontSize: 13, fontWeight: '800' },
   cancelButton: { paddingHorizontal: 12, paddingVertical: 12 },
   cancelText: { color: colors.textSecondary, fontWeight: '700', fontSize: 13 },
   disabled: { opacity: 0.6 },
-  sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 },
-  goalCard: { backgroundColor: colors.surface, borderRadius: 15, borderWidth: 1, borderColor: colors.border, padding: spacing.md, gap: 9 },
-  goalTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 6,
+  },
+  goalCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.md,
+    gap: 9,
+  },
+  goalTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: 8,
+  },
   goalHeading: { flex: 1, gap: 4 },
   goalName: { color: colors.text, fontSize: 15, fontWeight: '800' },
   goalActions: { alignItems: 'flex-end', gap: 7 },
   link: { color: colors.accent, fontSize: 12, fontWeight: '800' },
   deleteText: { color: colors.danger, fontSize: 12, fontWeight: '700' },
-  progressTrack: { height: 9, borderRadius: 20, backgroundColor: colors.surfaceMuted, overflow: 'hidden' },
+  progressTrack: {
+    height: 9,
+    borderRadius: 20,
+    backgroundColor: colors.surfaceMuted,
+    overflow: 'hidden',
+  },
   progressFill: { height: '100%', borderRadius: 20, backgroundColor: colors.accent },
-  goalBottom: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
+  goalBottom: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 8,
+  },
   goalAmount: { color: colors.text, fontSize: 12, fontWeight: '700', flex: 1 },
   progressLabel: { color: colors.accent, fontSize: 13, fontWeight: '800' },
   muted: { color: colors.textSecondary, fontSize: 12, lineHeight: 18 },
-  emptyCard: { backgroundColor: colors.surface, borderRadius: 15, padding: spacing.md, borderWidth: 1, borderColor: colors.border },
+  emptyCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 15,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
   emptyTitle: { color: colors.text, fontSize: 15, fontWeight: '800', marginBottom: 5 },
   loader: { padding: spacing.lg },
   errorCard: { backgroundColor: '#FCE8E6', borderRadius: 12, padding: 12 },
