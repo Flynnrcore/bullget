@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - feature/backend-foundation
+      - feature/ios-app
   pull_request:
     branches:
       - feature/backend-foundation
+      - feature/ios-app
 
 permissions:
   contents: write
@@ -43,3 +45,22 @@ jobs:
         run: npx tsc -b --pretty false
       - name: Build production bundle
         run: npm run build
+
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/ios
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install mobile dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check Expo configuration
+        run: npx expo-doctor@latest
+      - name: Check mobile TypeScript
+        run: npm run typecheck

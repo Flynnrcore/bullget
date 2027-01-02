@@ -6,3 +6,10 @@
 .env
 .env.*
 !.env.example
+
+# Expo / React Native
+.expo/
+apps/ios/.expo/
+apps/ios/ios/
+apps/ios/android/
+apps/ios/dist/
