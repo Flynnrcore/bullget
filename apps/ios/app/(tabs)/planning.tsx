@@ -140,8 +140,6 @@ export default function PlanningScreen() {
   const expenseCategories = categories.filter(
     (item) => item.household_id === null || item.household_id === activeHouseholdId,
   );
-  const availableCategories = expenseCategories.filter((item) => item.kind === undefined || true);
-
   const load = useCallback(async () => {
     if (!activeHouseholdId || !user) {
       setCategories([]);
