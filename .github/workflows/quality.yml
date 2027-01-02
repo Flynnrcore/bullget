@@ -26,6 +26,20 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Форматирование кода iOS-приложения
+        run: npx prettier --write "apps/ios/**/*.{ts,tsx,json}"
+      - name: Сохранение форматирования
+        if: github.event_name == 'push'
+        run: |
+          if [[ -n "$(git status --porcelain -- apps/ios)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add apps/ios
+            git commit -m "Форматирование кода iOS-приложения [skip ci]"
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
       - name: Run ESLint
         run: npm run lint
       - name: Run unit tests
