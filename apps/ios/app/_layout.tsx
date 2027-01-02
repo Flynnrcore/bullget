@@ -22,6 +22,7 @@ export default function RootLayout() {
           <Stack.Screen name="(auth)" />
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="recurring" />
+          <Stack.Screen name="history" />
         </Stack>
       </ActiveHouseholdProvider>
     </AuthProvider>
