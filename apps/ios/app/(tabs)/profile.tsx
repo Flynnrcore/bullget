@@ -26,6 +26,15 @@ export default function ProfileScreen() {
       <Text style={styles.eyebrow}>АККАУНТ</Text>
       <Text style={styles.title}>Профиль</Text>
       <Text style={styles.email}>{user?.email ?? 'Пользователь'}</Text>
+      <Link href="/household" asChild>
+        <Pressable style={styles.navigationCard}>
+          <View style={styles.navigationCopy}>
+            <Text style={styles.navigationTitle}>Семья и доступ</Text>
+            <Text style={styles.navigationDescription}>Бюджеты, участники, приглашения и права</Text>
+          </View>
+          <Text style={styles.navigationArrow}>›</Text>
+        </Pressable>
+      </Link>
       <Link href="/history" asChild>
         <Pressable style={styles.navigationCard}>
           <View style={styles.navigationCopy}>
