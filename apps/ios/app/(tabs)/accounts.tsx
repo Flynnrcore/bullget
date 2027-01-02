@@ -628,46 +628,44 @@ export default function AccountsScreen() {
             <View style={styles.modalBackdrop}>
               <View style={styles.modalCard}>
                 <Text style={styles.modalTitle}>Новый счёт</Text>
-            <Text style={styles.label}>Название</Text>
-            <TextInput
-              value={accountName}
-              onChangeText={setAccountName}
-              placeholder="Например, Основная карта"
-              maxLength={80}
-              style={styles.input}
-            />
-            <Text style={styles.label}>Начальный баланс, ₽</Text>
-            <TextInput
-              value={initialBalance}
-              onChangeText={setInitialBalance}
-              keyboardType="decimal-pad"
-              style={styles.input}
-            />
-            <Text style={styles.label}>Видимость</Text>
-            <View style={styles.choiceRow}>
-              <Choice
-                active={accountVisibility === 'shared'}
-                label="Общий"
-                onPress={() => setAccountVisibility('shared')}
-              />
-              <Choice
-                active={accountVisibility === 'private'}
-                label="Личный"
-                onPress={() => setAccountVisibility('private')}
-              />
-            </View>
-            <ModalActions
-              busy={saving}
-              onCancel={() => setShowAccountForm(false)}
-              onSave={() => void createAccount()}
-              saveLabel="Создать счёт"
-            />
-          </View>
+                <Text style={styles.label}>Название</Text>
+                <TextInput
+                  value={accountName}
+                  onChangeText={setAccountName}
+                  placeholder="Например, Основная карта"
+                  maxLength={80}
+                  style={styles.input}
+                />
+                <Text style={styles.label}>Начальный баланс, ₽</Text>
+                <TextInput
+                  value={initialBalance}
+                  onChangeText={setInitialBalance}
+                  keyboardType="decimal-pad"
+                  style={styles.input}
+                />
+                <Text style={styles.label}>Видимость</Text>
+                <View style={styles.choiceRow}>
+                  <Choice
+                    active={accountVisibility === 'shared'}
+                    label="Общий"
+                    onPress={() => setAccountVisibility('shared')}
+                  />
+                  <Choice
+                    active={accountVisibility === 'private'}
+                    label="Личный"
+                    onPress={() => setAccountVisibility('private')}
+                  />
+                </View>
+                <ModalActions
+                  busy={saving}
+                  onCancel={() => setShowAccountForm(false)}
+                  onSave={() => void createAccount()}
+                  saveLabel="Создать счёт"
+                />
               </View>
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
-      
       </Modal>
 
       <Modal
@@ -688,169 +686,176 @@ export default function AccountsScreen() {
             <View style={styles.modalBackdrop}>
               <View style={styles.modalCard}>
                 <Text style={styles.modalTitle}>Настройки счёта</Text>
-            <Text style={styles.label}>Название</Text>
-            <TextInput
-              value={accountName}
-              onChangeText={setAccountName}
-              maxLength={80}
-              style={styles.input}
-            />
-            <Text style={styles.label}>Видимость</Text>
-            <View style={styles.choiceRow}>
-              <Choice
-                active={accountVisibility === 'shared'}
-                label="Общий"
-                onPress={() => setAccountVisibility('shared')}
-              />
-              <Choice
-                active={accountVisibility === 'private'}
-                label="Личный"
-                onPress={() => setAccountVisibility('private')}
-              />
-            </View>
-            <Text style={styles.hint}>
-              Баланс и валюта не редактируются вручную. Баланс пересчитывается по истории операций.
-            </Text>
-            {editingAccount ? (
-              <Pressable style={styles.archiveButton} onPress={() => toggleArchive(editingAccount)}>
-                <Text style={styles.deleteText}>
-                  {editingAccount.is_archived ? 'Восстановить счёт' : 'В архив'}
+                <Text style={styles.label}>Название</Text>
+                <TextInput
+                  value={accountName}
+                  onChangeText={setAccountName}
+                  maxLength={80}
+                  style={styles.input}
+                />
+                <Text style={styles.label}>Видимость</Text>
+                <View style={styles.choiceRow}>
+                  <Choice
+                    active={accountVisibility === 'shared'}
+                    label="Общий"
+                    onPress={() => setAccountVisibility('shared')}
+                  />
+                  <Choice
+                    active={accountVisibility === 'private'}
+                    label="Личный"
+                    onPress={() => setAccountVisibility('private')}
+                  />
+                </View>
+                <Text style={styles.hint}>
+                  Баланс и валюта не редактируются вручную. Баланс пересчитывается по истории операций.
                 </Text>
-              </Pressable>
-            ) : null}
-            <ModalActions
-              busy={saving}
-              onCancel={() => setEditingAccount(null)}
-              onSave={() => void saveAccount()}
-              saveLabel="Сохранить"
-            />
-          </View>
+                {editingAccount ? (
+                  <Pressable
+                    style={styles.archiveButton}
+                    onPress={() => toggleArchive(editingAccount)}
+                  >
+                    <Text style={styles.deleteText}>
+                      {editingAccount.is_archived ? 'Восстановить счёт' : 'В архив'}
+                    </Text>
+                  </Pressable>
+                ) : null}
+                <ModalActions
+                  busy={saving}
+                  onCancel={() => setEditingAccount(null)}
+                  onSave={() => void saveAccount()}
+                  saveLabel="Сохранить"
+                />
               </View>
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
-      
       </Modal>
 
-      <Modal visible={showEntry} animationType="slide" transparent onRequestClose={resetEntry}>
+      <Modal
+        visible={showEntry}
+        animationType="slide"
+        transparent
+        onRequestClose={resetEntry}
+      >
         <KeyboardAvoidingView
           style={styles.modalKeyboard}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <View style={styles.modalBackdrop}>
             <ScrollView
-            contentContainerStyle={styles.modalScroll}
-            keyboardShouldPersistTaps="handled"
-          >
-            <View style={styles.modalCard}>
-              <Text style={styles.modalTitle}>Новая операция</Text>
-              <View style={styles.choiceRow}>
-                <Choice
-                  active={entryKind === 'expense'}
-                  label="Расход"
-                  onPress={() => {
-                    setEntryKind('expense');
-                    setCategoryId('');
-                  }}
-                />
-                <Choice
-                  active={entryKind === 'income'}
-                  label="Доход"
-                  onPress={() => {
-                    setEntryKind('income');
-                    setCategoryId('');
-                  }}
-                />
-                <Choice
-                  active={entryKind === 'transfer'}
-                  label="Перевод"
-                  onPress={() => {
-                    setEntryKind('transfer');
-                    setCategoryId('');
-                  }}
-                />
-              </View>
-              <Text style={styles.label}>Со счёта</Text>
-              <View style={styles.choiceColumn}>
-                {activeAccounts.map((account) => (
+              contentContainerStyle={styles.modalScroll}
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+            >
+              <View style={styles.modalCard}>
+                <Text style={styles.modalTitle}>Новая операция</Text>
+                <View style={styles.choiceRow}>
                   <Choice
-                    key={account.id}
-                    active={selectedAccount?.id === account.id}
-                    label={account.name}
-                    onPress={() => setSelectedAccountId(account.id)}
+                    active={entryKind === 'expense'}
+                    label="Расход"
+                    onPress={() => {
+                      setEntryKind('expense');
+                      setCategoryId('');
+                    }}
                   />
-                ))}
-              </View>
-              {entryKind === 'transfer' ? (
-                <>
-                  <Text style={styles.label}>На счёт</Text>
-                  <View style={styles.choiceColumn}>
-                    {destinations.map((account) => (
-                      <Choice
-                        key={account.id}
-                        active={destinationAccountId === account.id}
-                        label={account.name}
-                        onPress={() => setDestinationAccountId(account.id)}
-                      />
-                    ))}
-                  </View>
-                  {destinations.length === 0 ? (
-                    <Text style={styles.hint}>
-                      Нет другого счёта с такой же валютой и видимостью.
-                    </Text>
-                  ) : null}
-                </>
-              ) : null}
-              <Text style={styles.label}>Сумма</Text>
-              <TextInput
-                value={amount}
-                onChangeText={setAmount}
-                keyboardType="decimal-pad"
-                placeholder="0,00"
-                style={styles.input}
-              />
-              {entryKind !== 'transfer' ? (
-                <>
-                  <Text style={styles.label}>Категория</Text>
-                  <View style={styles.choiceColumn}>
+                  <Choice
+                    active={entryKind === 'income'}
+                    label="Доход"
+                    onPress={() => {
+                      setEntryKind('income');
+                      setCategoryId('');
+                    }}
+                  />
+                  <Choice
+                    active={entryKind === 'transfer'}
+                    label="Перевод"
+                    onPress={() => {
+                      setEntryKind('transfer');
+                      setCategoryId('');
+                    }}
+                  />
+                </View>
+                <Text style={styles.label}>Со счёта</Text>
+                <View style={styles.choiceColumn}>
+                  {activeAccounts.map((account) => (
                     <Choice
-                      active={!categoryId}
-                      label="Без категории"
-                      onPress={() => setCategoryId('')}
+                      key={account.id}
+                      active={selectedAccount?.id === account.id}
+                      label={account.name}
+                      onPress={() => setSelectedAccountId(account.id)}
                     />
-                    {filteredCategories.map((item) => (
+                  ))}
+                </View>
+                {entryKind === 'transfer' ? (
+                  <>
+                    <Text style={styles.label}>На счёт</Text>
+                    <View style={styles.choiceColumn}>
+                      {destinations.map((account) => (
+                        <Choice
+                          key={account.id}
+                          active={destinationAccountId === account.id}
+                          label={account.name}
+                          onPress={() => setDestinationAccountId(account.id)}
+                        />
+                      ))}
+                    </View>
+                    {destinations.length === 0 ? (
+                      <Text style={styles.hint}>
+                        Нет другого счёта с такой же валютой и видимостью.
+                      </Text>
+                    ) : null}
+                  </>
+                ) : null}
+                <Text style={styles.label}>Сумма</Text>
+                <TextInput
+                  value={amount}
+                  onChangeText={setAmount}
+                  keyboardType="decimal-pad"
+                  placeholder="0,00"
+                  style={styles.input}
+                />
+                {entryKind !== 'transfer' ? (
+                  <>
+                    <Text style={styles.label}>Категория</Text>
+                    <View style={styles.choiceColumn}>
                       <Choice
-                        key={item.id}
-                        active={categoryId === item.id}
-                        label={item.name}
-                        onPress={() => setCategoryId(item.id)}
+                        active={!categoryId}
+                        label="Без категории"
+                        onPress={() => setCategoryId('')}
                       />
-                    ))}
-                  </View>
-                </>
-              ) : null}
-              <Text style={styles.label}>Описание</Text>
-              <TextInput
-                value={description}
-                onChangeText={setDescription}
-                maxLength={500}
-                placeholder="Например, Продукты"
-                style={styles.input}
-              />
-              <Text style={styles.label}>Дата операции (ГГГГ-ММ-ДД)</Text>
-              <TextInput
-                value={occurredAt}
-                onChangeText={setOccurredAt}
-                placeholder="2027-01-02"
-                style={styles.input}
-              />
-              <ModalActions
-                busy={saving}
-                onCancel={resetEntry}
-                onSave={() => void createOperation()}
-                saveLabel={entryKind === 'transfer' ? 'Перевести' : 'Добавить'}
-              />
-            </View>
+                      {filteredCategories.map((item) => (
+                        <Choice
+                          key={item.id}
+                          active={categoryId === item.id}
+                          label={item.name}
+                          onPress={() => setCategoryId(item.id)}
+                        />
+                      ))}
+                    </View>
+                  </>
+                ) : null}
+                <Text style={styles.label}>Описание</Text>
+                <TextInput
+                  value={description}
+                  onChangeText={setDescription}
+                  maxLength={500}
+                  placeholder="Например, Продукты"
+                  style={styles.input}
+                />
+                <Text style={styles.label}>Дата операции (ГГГГ-ММ-ДД)</Text>
+                <TextInput
+                  value={occurredAt}
+                  onChangeText={setOccurredAt}
+                  placeholder="2027-01-02"
+                  style={styles.input}
+                />
+                <ModalActions
+                  busy={saving}
+                  onCancel={resetEntry}
+                  onSave={() => void createOperation()}
+                  saveLabel={entryKind === 'transfer' ? 'Перевести' : 'Добавить'}
+                />
+              </View>
             </ScrollView>
           </View>
         </KeyboardAvoidingView>
