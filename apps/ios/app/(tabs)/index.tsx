@@ -130,7 +130,12 @@ export default function OverviewScreen() {
             </Text>
           </View>
           <View pointerEvents="none" style={styles.balanceAnimationWrap}>
-            <VideoView player={balancePlayer} style={styles.balanceAnimation} nativeControls={false} contentFit="contain" />
+            <VideoView
+              player={balancePlayer}
+              style={styles.balanceAnimation}
+              nativeControls={false}
+              contentFit="contain"
+            />
           </View>
         </LinearGradient>
 
