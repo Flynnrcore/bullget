@@ -70,11 +70,23 @@ export default function AcceptInvitationScreen() {
             <Text style={styles.primaryButtonText}>Перейти в бюджет</Text>
           </Pressable>
         ) : (
-          <Pressable disabled={loading || !user} onPress={() => void accept()} style={[styles.primaryButton, (loading || !user) && styles.disabled]}>
-            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryButtonText}>Принять приглашение</Text>}
+          <Pressable
+            disabled={loading || !user}
+            onPress={() => void accept()}
+            style={[styles.primaryButton, (loading || !user) && styles.disabled]}
+          >
+            {loading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.primaryButtonText}>Принять приглашение</Text>
+            )}
           </Pressable>
         )}
-        {!user && !accepted ? <Text style={styles.hint}>Войдите в аккаунт, затем откройте ссылку приглашения повторно.</Text> : null}
+        {!user && !accepted ? (
+          <Text style={styles.hint}>
+            Войдите в аккаунт, затем откройте ссылку приглашения повторно.
+          </Text>
+        ) : null}
       </View>
     </Page>
   );
@@ -85,9 +97,22 @@ const styles = StyleSheet.create({
   eyebrow: { color: colors.accentSoft, fontSize: 11, fontWeight: '900', letterSpacing: 1.3 },
   title: { color: colors.text, fontSize: 27, fontWeight: '900' },
   description: { color: colors.textSecondary, fontSize: 14, lineHeight: 21 },
-  primaryButton: { backgroundColor: colors.accent, borderRadius: 12, padding: 15, alignItems: 'center', marginTop: 8 },
+  primaryButton: {
+    backgroundColor: colors.accent,
+    borderRadius: 12,
+    padding: 15,
+    alignItems: 'center',
+    marginTop: 8,
+  },
   primaryButtonText: { color: '#fff', fontSize: 14, fontWeight: '800' },
   disabled: { opacity: 0.55 },
-  error: { color: colors.danger, backgroundColor: '#FCE8E6', borderRadius: 10, padding: 12, fontSize: 12, lineHeight: 18 },
+  error: {
+    color: colors.danger,
+    backgroundColor: '#FCE8E6',
+    borderRadius: 10,
+    padding: 12,
+    fontSize: 12,
+    lineHeight: 18,
+  },
   hint: { color: colors.textSecondary, fontSize: 12, lineHeight: 18 },
 });

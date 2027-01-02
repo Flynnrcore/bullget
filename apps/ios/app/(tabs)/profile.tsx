@@ -30,7 +30,9 @@ export default function ProfileScreen() {
         <Pressable style={styles.navigationCard}>
           <View style={styles.navigationCopy}>
             <Text style={styles.navigationTitle}>Семья и доступ</Text>
-            <Text style={styles.navigationDescription}>Бюджеты, участники, приглашения и права</Text>
+            <Text style={styles.navigationDescription}>
+              Бюджеты, участники, приглашения и права
+            </Text>
           </View>
           <Text style={styles.navigationArrow}>›</Text>
         </Pressable>
