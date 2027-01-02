@@ -30,7 +30,9 @@ export default function ProfileScreen() {
         <Pressable style={styles.navigationCard}>
           <View style={styles.navigationCopy}>
             <Text style={styles.navigationTitle}>Регулярные операции</Text>
-            <Text style={styles.navigationDescription}>Подписки, платежи и поступления по расписанию</Text>
+            <Text style={styles.navigationDescription}>
+              Подписки, платежи и поступления по расписанию
+            </Text>
           </View>
           <Text style={styles.navigationArrow}>›</Text>
         </Pressable>
@@ -46,7 +48,17 @@ const styles = StyleSheet.create({
   eyebrow: { color: colors.accentSoft, fontSize: 11, fontWeight: '800', letterSpacing: 1.1 },
   title: { color: colors.text, fontSize: 30, fontWeight: '800', marginTop: 8 },
   email: { color: colors.textSecondary, fontSize: 15, marginTop: 14 },
-  navigationCard: { marginTop: 28, padding: 16, borderRadius: 15, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  navigationCard: {
+    marginTop: 28,
+    padding: 16,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   navigationCopy: { flex: 1, gap: 5 },
   navigationTitle: { color: colors.text, fontSize: 15, fontWeight: '800' },
   navigationDescription: { color: colors.textSecondary, fontSize: 12, lineHeight: 17 },
