@@ -142,3 +142,16 @@
     font-size: 0.7rem;
   }
 }
+
+@media (max-width: 600px) {
+  .date-range-picker { gap: 8px; padding: 10px 9px; }
+  .date-range-picker__field input { font-size: 13px; }
+  .date-range-picker__popper, .date-range-picker__calendar { max-width: calc(100vw - 16px); }
+}
+
+.date-range-picker__popper { max-width: min(100vw - 16px, 360px); }
+.date-range-picker__calendar.react-datepicker { max-width: calc(100vw - 16px); }
+@media (max-width: 420px) {
+  .date-range-picker { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .date-range-picker__field input { font-size: 12px; }
+}

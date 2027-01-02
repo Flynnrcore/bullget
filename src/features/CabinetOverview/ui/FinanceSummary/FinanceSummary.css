@@ -55,3 +55,8 @@
   font-size: 0.7rem;
   line-height: 1.3;
 }
+
+.finance-summary--forecast .finance-summary__badge {
+  color: #355c8a;
+  background-color: #e7eef8;
+}

@@ -1,0 +1,55 @@
+.savings-goals {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface, #fff);
+}
+.savings-goals__header h4, .savings-goals__header p, .savings-goals__form h5,
+.savings-goal h5 { margin: 0; }
+.savings-goals__header p { margin-top: 4px; color: var(--text-secondary); font-size: 13px; }
+.savings-goals__totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.savings-goals__total { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.savings-goals__total span, .savings-goals__total small { color: var(--text-secondary); font-size: 12px; }
+.savings-goals__total strong { font-size: 18px; }
+.savings-goals__form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 10px; padding: 14px; border-radius: 10px; background: var(--background-secondary, #f7f8f7); }
+.savings-goals__form h5, .savings-goals__actions { grid-column: 1 / -1; }
+.savings-goals__form label { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.savings-goals__form input, .savings-goals__form select { box-sizing: border-box; width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--text, #173329); background: var(--surface, #fff); font: inherit; }
+.savings-goals__actions, .savings-goal__top, .savings-goal__bottom, .savings-goal__actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.savings-goals__actions { justify-content: flex-start; }
+.savings-goals__actions button, .savings-goal__actions button { min-height: 35px; padding: 0 11px; border: 1px solid var(--border); border-radius: 8px; color: var(--text, #173329); background: var(--surface, #fff); font: inherit; font-size: 13px; cursor: pointer; }
+.savings-goals__actions button:first-child { border-color: var(--accent, #397b5e); color: white; background: var(--accent, #397b5e); font-weight: 600; }
+.savings-goals__actions .savings-goals__cancel { color: var(--text-secondary); background: transparent; }
+.savings-goal { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 10px; }
+.savings-goals__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.savings-goal__top { align-items: flex-start; }
+.savings-goal__top h5 { margin-bottom: 4px; font-size: 15px; }
+.savings-goal__top > div:first-child > span { color: var(--text-secondary); font-size: 12px; }
+.savings-goal__actions { flex: 0 0 auto; gap: 5px; }
+.savings-goal__actions button { min-height: 30px; padding: 0 8px; font-size: 12px; }
+.savings-goal__actions button:last-child { width: 30px; padding: 0; font-size: 18px; }
+.savings-goal__track { height: 9px; margin: 14px 0 9px; overflow: hidden; border-radius: 99px; background: var(--background-secondary, #edf0ed); }
+.savings-goal__track span { display: block; height: 100%; border-radius: inherit; background: var(--accent, #529275); transition: width .2s ease; }
+.savings-goal__bottom { color: var(--text-secondary); font-size: 12px; }
+.savings-goal__bottom strong { color: var(--text, #173329); font-weight: 600; }
+.savings-goals__error { margin: 0; color: #b42318; font-size: 13px; }
+.savings-goals__empty { margin: 0; color: var(--text-secondary); font-size: 14px; }
+@media (max-width: 700px) { .savings-goals__form { grid-template-columns: 1fr 1fr; } .savings-goals__list { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { .savings-goals__form { grid-template-columns: 1fr; } }
+
+.savings-goals__account-hint { grid-column: 1 / -1; margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+.savings-goal__account { display: block; margin-top: 4px; color: var(--text-secondary); font-size: 12px; }
+
+
+@media (max-width: 480px) {
+  .savings-goals { padding: 12px; gap: 12px; }
+  .savings-goals__form { padding: 12px; }
+  .savings-goals__actions { flex-wrap: wrap; }
+  .savings-goals__actions button { min-height: 40px; }
+  .savings-goal__top { flex-direction: column; }
+  .savings-goal__actions { width: 100%; justify-content: flex-start; }
+  .savings-goal__bottom { align-items: flex-start; flex-direction: column; gap: 4px; }
+}

@@ -1,0 +1,107 @@
+.edit-account__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(16 30 39 / 48%);
+}
+
+.edit-account {
+  width: min(100%, 460px);
+  max-height: min(90vh, 640px);
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+  box-shadow: 0 20px 60px rgb(16 30 39 / 20%);
+}
+
+.edit-account__header,
+.edit-account__footer,
+.edit-account__footer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.edit-account__header { margin-bottom: 18px; }
+.edit-account__header h3 { margin: 0; }
+.edit-account__header > button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--background-secondary, #f1f5f2);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.edit-account__form,
+.edit-account__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-account__form { gap: 14px; }
+.edit-account__form label {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.edit-account__form input,
+.edit-account__form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text, #173329);
+  background: var(--surface, #fff);
+  font: inherit;
+  font-weight: 400;
+}
+
+.edit-account__hint,
+.edit-account__error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.edit-account__hint { color: var(--text-secondary); }
+.edit-account__error { color: #b42318; }
+
+.edit-account__footer { margin-top: 6px; }
+.edit-account__footer button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.edit-account__archive { color: #8a4b12; background: #fff4df; }
+.edit-account__cancel { color: var(--text-secondary); background: var(--background-secondary, #f1f5f2); }
+.edit-account__save { color: #fff; background: var(--accent, #397b5e); }
+.edit-account__footer button:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 420px) {
+  .edit-account__footer { align-items: stretch; flex-direction: column-reverse; }
+  .edit-account__footer > div { justify-content: flex-end; }
+}
+
+@media (max-width: 480px) {
+  .edit-account__backdrop { align-items: end; padding: 8px; }
+  .edit-account { width: 100%; max-height: calc(100dvh - 16px); padding: 16px; border-radius: 16px 16px 12px 12px; }
+  .edit-account__footer { align-items: stretch; flex-direction: column-reverse; }
+  .edit-account__footer > div { justify-content: flex-end; }
+  .edit-account__footer button { min-height: 42px; }
+}

@@ -10,3 +10,10 @@
   height: clamp(240px, 24vw, 340px);
   min-width: 0;
 }
+
+@media (max-width: 600px) {
+  .income-expenses-chart { height: clamp(220px, 62vw, 290px); }
+}
+@media (min-width: 1500px) {
+  .income-expenses-chart { height: 340px; }
+}

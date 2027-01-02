@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../shared/ui/Button';
 import { IconBadge } from '../../shared/ui/IconBadge';
+import { AppHeader } from '@/shared/ui/AppHeader';
 import './MainPage.css';
 
 export const MainPage = () => {
@@ -10,10 +11,7 @@ export const MainPage = () => {
 
   useEffect(() => {
     const sections = pageRef.current?.querySelectorAll<HTMLElement>('.page-section:not(.hero)');
-
-    if (!sections?.length) {
-      return;
-    }
+    if (!sections?.length) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -28,12 +26,12 @@ export const MainPage = () => {
     );
 
     sections.forEach((section) => observer.observe(section));
-
     return () => observer.disconnect();
   }, []);
 
   return (
     <main ref={pageRef}>
+      <AppHeader />
       <section className="brand">
         <div className="brand__logo">
           <h1>буль</h1>
@@ -52,13 +50,12 @@ export const MainPage = () => {
             <br /> Планы - ближе.
           </h2>
           <p className="text-secondary">
-            {' '}
             Учитывайте расходы, планируйте бюджет и понимайте - сколько можно потратить
           </p>
           <Button
             name="начать бесплатно →"
             css={{ marginTop: '8px' }}
-            onClick={() => navigate('/cabinet')}
+            onClick={() => navigate('/register')}
           />
         </div>
       </section>
@@ -142,7 +139,7 @@ export const MainPage = () => {
           <Button
             name="начать бесплатно →"
             css={{ marginTop: '8px' }}
-            onClick={() => navigate('/cabinet')}
+            onClick={() => navigate('/register')}
           />
         </div>
       </section>

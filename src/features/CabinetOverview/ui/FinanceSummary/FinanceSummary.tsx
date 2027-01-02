@@ -1,7 +1,7 @@
-import { ArrowDown, ArrowUp, PiggyBank } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChartNoAxesCombined, PiggyBank } from 'lucide-react';
 import './FinanceSummary.css';
 
-type FinanceSummaryKind = 'income' | 'expense' | 'balance';
+type FinanceSummaryKind = 'income' | 'expense' | 'balance' | 'forecast';
 
 type FinanceSummaryProps = {
   kind: FinanceSummaryKind;
@@ -14,6 +14,7 @@ const iconByKind = {
   income: ArrowUp,
   expense: ArrowDown,
   balance: PiggyBank,
+  forecast: ChartNoAxesCombined,
 };
 
 export const FinanceSummary = ({ kind, title, amount, trend }: FinanceSummaryProps) => {
