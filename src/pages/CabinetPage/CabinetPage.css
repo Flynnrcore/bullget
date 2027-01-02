@@ -415,3 +415,53 @@
     display: none;
   }
 }
+
+
+.total-balance-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 148px;
+  overflow: hidden;
+  padding: clamp(18px, 2.2vw, 28px);
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(118deg, #0d6848 0%, #0a523b 54%, #073d2e 100%);
+  isolation: isolate;
+}
+.total-balance-card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.total-balance-card__label { color: #d5e8df; font-size: 13px; font-weight: 600; }
+.total-balance-card__amount {
+  color: #fff;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.total-balance-card__hint { color: #d5e8df; font-size: 12px; }
+.total-balance-card__animation {
+  flex: 0 0 clamp(112px, 17vw, 176px);
+  width: clamp(112px, 17vw, 176px);
+  height: clamp(112px, 17vw, 176px);
+  margin: -10px -8px -10px 12px;
+  object-fit: contain;
+  pointer-events: none;
+}
+@media (max-width: 480px) {
+  .total-balance-card { min-height: 126px; padding: 16px; border-radius: 17px; }
+  .total-balance-card__animation {
+    flex-basis: 104px; width: 104px; height: 104px; margin-right: -12px; margin-left: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .total-balance-card__animation { visibility: hidden; }
+}

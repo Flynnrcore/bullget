@@ -1,4 +1,6 @@
 import { useMemo } from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
+import { VideoView, useVideoPlayer } from 'expo-video';
 import {
   ActivityIndicator,
   Pressable,
@@ -55,6 +57,11 @@ export default function OverviewScreen() {
   } = useActiveHousehold();
   const data = useOverviewData(activeHouseholdId);
   const refreshing = data.loading && !householdLoading;
+  const balancePlayer = useVideoPlayer(require('../../assets/total_animation.mov'), (player) => {
+    player.loop = true;
+    player.muted = true;
+    player.play();
+  });
   const maxChart = useMemo(
     () => Math.max(1, ...data.chart.flatMap((item) => [item.income, item.expenses])),
     [data.chart],
@@ -99,23 +106,33 @@ export default function OverviewScreen() {
           </View>
         ) : null}
 
-        <View style={styles.balanceCard}>
-          <Text style={styles.balanceLabel}>Общий баланс</Text>
-          {data.balances.length ? (
-            data.balances.map((item) => (
-              <Text key={item.currency} style={styles.balanceValue}>
-                {formatMoney(item.amount, item.currency)}
-              </Text>
-            ))
-          ) : (
-            <Text style={styles.balanceValue}>0 ₽</Text>
-          )}
-          <Text style={styles.balanceHint}>
-            {data.balances.length
-              ? 'По всем активным счетам'
-              : 'Создайте первый счёт, чтобы начать'}
-          </Text>
-        </View>
+        <LinearGradient
+          colors={['#0D6848', '#0A523B', '#073D2E']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.balanceCard}
+        >
+          <View style={styles.balanceContent}>
+            <Text style={styles.balanceLabel}>Общий баланс</Text>
+            {data.balances.length ? (
+              data.balances.map((item) => (
+                <Text key={item.currency} style={styles.balanceValue}>
+                  {formatMoney(item.amount, item.currency)}
+                </Text>
+              ))
+            ) : (
+              <Text style={styles.balanceValue}>0 ₽</Text>
+            )}
+            <Text style={styles.balanceHint}>
+              {data.balances.length
+                ? 'По всем активным счетам'
+                : 'Создайте первый счёт, чтобы начать'}
+            </Text>
+          </View>
+          <View pointerEvents="none" style={styles.balanceAnimationWrap}>
+            <VideoView player={balancePlayer} style={styles.balanceAnimation} nativeControls={false} contentFit="contain" />
+          </View>
+        </LinearGradient>
 
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>За текущий месяц</Text>
@@ -261,11 +278,24 @@ const styles = StyleSheet.create({
   title: { color: colors.text, fontSize: 31, fontWeight: '800', marginTop: 7 },
   subtitle: { color: colors.textSecondary, fontSize: 14, marginTop: 7 },
   balanceCard: {
-    backgroundColor: colors.accent,
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 150,
     borderRadius: 22,
     padding: spacing.lg,
     marginTop: 25,
+    overflow: 'hidden',
   },
+  balanceContent: { flex: 1, minWidth: 0, zIndex: 1 },
+  balanceAnimationWrap: {
+    width: 112,
+    height: 112,
+    marginLeft: spacing.xs,
+    marginRight: -spacing.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  balanceAnimation: { width: '100%', height: '100%' },
   balanceLabel: { color: '#D5E8DF', fontSize: 13, fontWeight: '600' },
   balanceValue: { color: '#FFFFFF', fontSize: 28, fontWeight: '800', marginTop: 12 },
   balanceHint: { color: '#D5E8DF', fontSize: 12, marginTop: 8 },
