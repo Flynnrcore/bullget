@@ -320,7 +320,6 @@ export const CabinetPage = () => {
                         }
                       />
                     </Widget>
-
                   </section>
                 </section>
               ))}
