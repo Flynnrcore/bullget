@@ -1,0 +1,25 @@
+.activity-log { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.activity-log__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.activity-log__heading h3 { margin: 0; font-size: 16px; }
+.activity-log__heading > span { display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 20px; color: var(--text-secondary); background: var(--background-secondary, #edf1ed); font-size: 12px; }
+.activity-log__list { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+.activity-log__item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.activity-log__item:last-child { border-bottom: 0; }
+.activity-log__main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.activity-log__title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.activity-log__title strong { overflow-wrap: anywhere; color: var(--text); font-size: 14px; }
+.activity-log__title span { color: var(--text-secondary); font-size: 11px; }
+.activity-log__main p, .activity-log__main time { margin: 0; color: var(--text-secondary); font-size: 12px; }
+.activity-log__amount { flex: 0 0 auto; color: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; }
+.activity-log__empty { margin: 0; color: var(--text-secondary); font-size: 13px; }
+.activity-log__pagination { display: flex; align-items: center; justify-content: center; gap: 14px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 13px; }
+.activity-log__pagination button { min-height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; color: var(--text, #173329); background: var(--surface, #fff); font: inherit; cursor: pointer; }
+.activity-log__pagination button:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 480px) { .activity-log__item { align-items: flex-start; gap: 8px; } .activity-log__amount { font-size: 12px; } }
+
+@media (max-width: 600px) {
+  .activity-log__item { align-items: flex-start; }
+  .activity-log__amount { max-width: 42%; text-align: right; overflow-wrap: anywhere; }
+  .activity-log__pagination { flex-wrap: wrap; gap: 8px; }
+  .activity-log__pagination button { min-height: 40px; }
+}

@@ -1,0 +1,42 @@
+.recurring-manager{display:flex;flex-direction:column;gap:18px}
+.recurring-manager__intro h3{margin:0;font-size:18px}
+.recurring-manager__intro p{margin:6px 0 0;color:var(--text-secondary);font-size:13px;line-height:1.5}
+.recurring-form,.recurring-list{padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface,#fff)}
+.recurring-form h4,.recurring-list__heading h4{margin:0 0 14px;font-size:16px}
+.recurring-form__kind,.recurring-form__actions,.recurring-card__actions{display:flex;flex-wrap:wrap;gap:8px}
+.recurring-form__kind{margin-bottom:14px}
+.recurring-form__kind button,.recurring-form__actions button,.recurring-card__actions button{min-height:35px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface,#fff);color:var(--text,#173329);font:inherit;font-size:13px;cursor:pointer}
+.recurring-form__kind button.is-active,.recurring-form__actions button[type=submit],.recurring-card__actions button:first-child{border-color:var(--accent);background:var(--accent);color:#fff}
+.recurring-form__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.recurring-form__grid label{display:flex;flex-direction:column;gap:6px;color:var(--text-secondary);font-size:12px;font-weight:600}
+.recurring-form__grid input,.recurring-form__grid select{width:100%;min-height:40px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface,#fff);color:var(--text,#173329);font:inherit;font-size:14px}
+.recurring-form__actions{margin-top:14px}
+.recurring-form__actions button:disabled,.recurring-card__actions button:disabled{opacity:.6;cursor:wait}
+.recurring-manager__error{margin:10px 0 0;color:#b42318;font-size:13px}
+.recurring-manager__notice{margin:10px 0 0;color:var(--accent);font-size:13px}
+.recurring-manager__hint,.recurring-manager__empty{color:var(--text-secondary);font-size:13px}
+.recurring-list__heading{display:flex;align-items:center;justify-content:space-between}
+.recurring-list__heading h4{margin-bottom:0}
+.recurring-list__heading span{color:var(--text-secondary);font-size:13px}
+.recurring-card{padding:14px 0;border-bottom:1px solid var(--border)}
+.recurring-card:last-child{border-bottom:0}
+.recurring-card.is-paused{opacity:.65}
+.recurring-card__main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+.recurring-card__type{padding:5px 8px;border-radius:7px;background:var(--bg-secondary);font-size:11px;font-weight:700}
+.recurring-card__type--expense,.recurring-card__amount--expense{color:#b65c4e}
+.recurring-card__type--income,.recurring-card__amount--income{color:var(--accent)}
+.recurring-card__details{display:flex;flex-direction:column;gap:3px;min-width:0}
+.recurring-card__details strong{overflow-wrap:anywhere;font-size:14px}
+.recurring-card__details span{color:var(--text-secondary);font-size:12px}
+.recurring-card__amount{white-space:nowrap;font-size:14px}
+.recurring-card__actions{margin-top:12px}
+.recurring-card__actions button.is-danger{color:#b42318}
+@media(max-width:600px){.recurring-form__grid{grid-template-columns:1fr}.recurring-card__main{grid-template-columns:auto minmax(0,1fr)}.recurring-card__amount{grid-column:2}}
+
+@media (max-width: 760px) {
+  .recurring-manager { gap: 12px; }
+  .recurring-form, .recurring-list { padding: 13px; }
+  .recurring-card__main { grid-template-columns: auto minmax(0, 1fr); }
+  .recurring-card__amount { grid-column: 2; justify-self: start; }
+  .recurring-card__actions button { min-height: 40px; }
+}

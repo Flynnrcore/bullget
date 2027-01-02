@@ -10,6 +10,9 @@ import {
   Repeat,
   ShoppingBag,
   ShoppingBasket,
+  Store,
+  AlertTriangle,
+  Gamepad2,
   Utensils,
   type LucideIcon,
 } from 'lucide-react';
@@ -33,6 +36,14 @@ export const financeCategories = {
     background: '#ffedd5',
   },
   shopping: { label: 'Покупки', icon: ShoppingBag, color: '#1d4ed8', background: '#dbeafe' },
+  marketplaces: { label: 'Маркетплейсы', icon: Store, color: '#7c3aed', background: '#ede9fe' },
+  unplanned: {
+    label: 'Незапланированные траты',
+    icon: AlertTriangle,
+    color: '#b45309',
+    background: '#fef3c7',
+  },
+  hobbies: { label: 'Хобби', icon: Gamepad2, color: '#0f766e', background: '#ccfbf1' },
   subscriptions: { label: 'Подписки', icon: Repeat, color: '#7c3aed', background: '#ede9fe' },
   education: {
     label: 'Образование',

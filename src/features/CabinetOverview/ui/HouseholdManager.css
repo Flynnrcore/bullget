@@ -1,0 +1,68 @@
+.household-manager { display: flex; flex-direction: column; gap: 16px; }
+.household-manager__header, .household-members__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.household-manager__header h3 { margin: 0; font-size: 18px; }
+.household-manager__header p { margin: 5px 0 0; color: var(--text-secondary); font-size: 13px; }
+.household-manager__count { color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
+.household-manager__name-form, .household-members { padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface, #fff); }
+.household-manager__name-form > label { display: block; margin-bottom: 7px; color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+.household-manager__name-form > div { display: flex; gap: 8px; }
+.household-manager__name-form input { flex: 1; min-width: 0; min-height: 40px; padding: 0 11px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: var(--surface, #fff); font: inherit; }
+.household-manager__name-form button, .household-member__permissions button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 8px; color: #fff; background: var(--accent, #397b5e); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.household-manager__name-form button:disabled, .household-member__permissions button:disabled { opacity: .55; cursor: not-allowed; }
+.household-members__heading { margin-bottom: 12px; }
+.household-members__heading h4 { margin: 0; font-size: 15px; }
+.household-members__heading > span { color: var(--text-secondary); font-size: 11px; }
+.household-member { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--border); }
+.household-member__identity { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.household-member__avatar { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; color: var(--accent); background: var(--bg-secondary); font-weight: 700; }
+.household-member__identity strong, .household-member__identity small { display: block; }
+.household-member__identity strong { font-size: 13px; overflow-wrap: anywhere; }
+.household-member__identity small { margin-top: 3px; color: var(--text-secondary); font-size: 11px; }
+.household-member__owner { color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
+.household-member__permissions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
+.household-member__permissions label { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); font-size: 11px; white-space: nowrap; }
+.household-member__permissions input { accent-color: var(--accent); }
+.household-member__permissions button.is-danger { border: 1px solid #e6b8b5; color: #b42318; background: transparent; }
+.household-manager__error { margin: 0; color: #b42318; font-size: 13px; }
+.household-manager__notice { margin: 0; color: #18794e; font-size: 13px; }
+.household-manager__hint, .household-manager__empty { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+@media (max-width: 700px) { .household-member { align-items: flex-start; flex-direction: column; gap: 10px; } .household-member__permissions { justify-content: flex-start; } }
+@media (max-width: 480px) { .household-manager__name-form > div { align-items: stretch; flex-direction: column; } .household-members__heading { align-items: flex-start; flex-direction: column; gap: 4px; } }
+
+.household-invitations { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-secondary); }
+.household-invitations h4, .household-invitations p { margin: 0; }
+.household-invitations h4 { font-size: 15px; }
+.household-invitations p { color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+.household-invitations form, .household-invitations__link { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; }
+.household-invitations label { display: grid; flex: 1 1 220px; gap: 5px; color: var(--text-secondary); font-size: 12px; }
+.household-invitations input { min-width: 0; min-height: 40px; padding: 0 11px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); background: var(--bg-primary); font: inherit; }
+.household-invitations button { min-height: 40px; padding: 0 13px; border: 0; border-radius: 8px; color: #fff; background: var(--accent, #397b5e); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.household-invitations button:disabled { opacity: .55; cursor: not-allowed; }
+.household-invitations__link input { flex: 1 1 260px; }
+
+.household-manager__create-form { display: grid; gap: 7px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface, #fff); }
+.household-manager__create-form > label { color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+.household-manager__create-form > div { display: flex; gap: 8px; }
+.household-manager__create-form input { flex: 1; min-width: 0; min-height: 40px; padding: 0 11px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: var(--surface, #fff); font: inherit; }
+.household-manager__create-form button, .household-manager__archive { min-height: 38px; padding: 0 13px; border: 0; border-radius: 8px; color: #fff; background: var(--accent, #397b5e); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.household-manager__archive { align-self: flex-start; color: #b42318; border: 1px solid #e6b8b5; background: transparent; }
+@media (max-width: 480px) { .household-manager__create-form > div { flex-direction: column; } }
+
+.household-manager__archived { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-secondary); }
+.household-manager__archived-heading, .household-manager__archived-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.household-manager__archived-heading h4 { margin: 0; font-size: 14px; }
+.household-manager__archived-heading > span { color: var(--text-secondary); font-size: 12px; }
+.household-manager__archived-item { padding-top: 10px; border-top: 1px solid var(--border); }
+.household-manager__archived-item strong, .household-manager__archived-item small { display: block; }
+.household-manager__archived-item strong { font-size: 13px; }
+.household-manager__archived-item small { margin-top: 3px; color: var(--text-secondary); font-size: 11px; }
+.household-manager__archived-item button { min-height: 34px; padding: 0 11px; border: 1px solid var(--border); border-radius: 8px; color: var(--text, #173329); background: var(--surface, #fff); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+
+@media (max-width: 600px) {
+  .household-manager__header { align-items: flex-start; flex-direction: column; }
+  .household-manager__name-form, .household-members, .household-invitations, .household-manager__create-form, .household-manager__archived { padding: 12px; }
+  .household-member__permissions { width: 100%; align-items: flex-start; }
+  .household-member__permissions button { min-height: 40px; }
+  .household-manager__archived-item { align-items: flex-start; flex-direction: column; }
+}
