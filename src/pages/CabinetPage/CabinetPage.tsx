@@ -252,7 +252,10 @@ export const CabinetPage = () => {
                   aria-label={`Финансы в ${summary.currency}`}
                 >
                   <h3>{summary.currency}</h3>
-                  <section className="total-balance-card" aria-label={`Общий баланс в ${summary.currency}`}>
+                  <section
+                    className="total-balance-card"
+                    aria-label={`Общий баланс в ${summary.currency}`}
+                  >
                     <div className="total-balance-card__content">
                       <span className="total-balance-card__label">Общий баланс</span>
                       <strong className="total-balance-card__amount">
@@ -260,7 +263,16 @@ export const CabinetPage = () => {
                       </strong>
                       <span className="total-balance-card__hint">По всем активным счетам</span>
                     </div>
-                    <video className="total-balance-card__animation" autoPlay loop muted playsInline preload="metadata" aria-hidden="true" disablePictureInPicture>
+                    <video
+                      className="total-balance-card__animation"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-hidden="true"
+                      disablePictureInPicture
+                    >
                       <source src="/total_animation.webm" type="video/webm" />
                       <source src="/total_animation.mov.mp4" type="video/mp4" />
                     </video>

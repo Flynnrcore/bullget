@@ -57,6 +57,8 @@ export default function OverviewScreen() {
   } = useActiveHousehold();
   const data = useOverviewData(activeHouseholdId);
   const refreshing = data.loading && !householdLoading;
+  // Metro resolves bundled video assets through require().
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const balancePlayer = useVideoPlayer(require('../../assets/total_animation.mov'), (player) => {
     player.loop = true;
     player.muted = true;

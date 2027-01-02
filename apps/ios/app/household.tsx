@@ -680,8 +680,6 @@ const styles = StyleSheet.create({
   choiceText: { color: colors.textSecondary, fontSize: 12, fontWeight: '700' },
   choiceTextActive: { color: colors.accent },
   primaryButton: {
-    alignItems: 'center',
-    justifyContent: 'center',
     backgroundColor: colors.accent,
     borderRadius: 10,
     paddingHorizontal: 14,

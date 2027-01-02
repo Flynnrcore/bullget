@@ -533,14 +533,13 @@ const styles = StyleSheet.create({
   linkedHintText: { color: colors.accent, fontSize: 12, lineHeight: 18 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 9, marginTop: 9 },
   primaryButton: {
-    alignItems: 'center',
-    justifyContent: 'center',
     backgroundColor: colors.accent,
     borderRadius: 10,
     paddingHorizontal: 15,
     paddingVertical: 12,
     minWidth: 140,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   primaryButtonText: { color: '#fff', fontSize: 13, fontWeight: '800' },
   cancelButton: {

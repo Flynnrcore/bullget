@@ -965,8 +965,6 @@ const styles = StyleSheet.create({
   emptyTitle: { color: colors.text, fontSize: 15, fontWeight: '800', marginBottom: 6 },
   muted: { color: colors.textSecondary, fontSize: 12, lineHeight: 18 },
   primaryButton: {
-    alignItems: 'center',
-    justifyContent: 'center',
     backgroundColor: colors.accent,
     paddingHorizontal: 16,
     paddingVertical: 13,
