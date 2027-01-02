@@ -3,6 +3,8 @@ import {
   ActivityIndicator,
   Alert,
   Modal,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -614,9 +616,18 @@ export default function AccountsScreen() {
         transparent
         onRequestClose={() => setShowAccountForm(false)}
       >
-        <View style={styles.modalBackdrop}>
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Новый счёт</Text>
+        <KeyboardAvoidingView
+          style={styles.modalKeyboard}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
+          <ScrollView
+            contentContainerStyle={styles.modalScroll}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+          >
+            <View style={styles.modalBackdrop}>
+              <View style={styles.modalCard}>
+                <Text style={styles.modalTitle}>Новый счёт</Text>
             <Text style={styles.label}>Название</Text>
             <TextInput
               value={accountName}
@@ -652,7 +663,11 @@ export default function AccountsScreen() {
               saveLabel="Создать счёт"
             />
           </View>
-        </View>
+              </View>
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      
       </Modal>
 
       <Modal
@@ -661,9 +676,18 @@ export default function AccountsScreen() {
         transparent
         onRequestClose={() => setEditingAccount(null)}
       >
-        <View style={styles.modalBackdrop}>
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Настройки счёта</Text>
+        <KeyboardAvoidingView
+          style={styles.modalKeyboard}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
+          <ScrollView
+            contentContainerStyle={styles.modalScroll}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+          >
+            <View style={styles.modalBackdrop}>
+              <View style={styles.modalCard}>
+                <Text style={styles.modalTitle}>Настройки счёта</Text>
             <Text style={styles.label}>Название</Text>
             <TextInput
               value={accountName}
@@ -701,12 +725,20 @@ export default function AccountsScreen() {
               saveLabel="Сохранить"
             />
           </View>
-        </View>
+              </View>
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      
       </Modal>
 
       <Modal visible={showEntry} animationType="slide" transparent onRequestClose={resetEntry}>
-        <View style={styles.modalBackdrop}>
-          <ScrollView
+        <KeyboardAvoidingView
+          style={styles.modalKeyboard}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
+          <View style={styles.modalBackdrop}>
+            <ScrollView
             contentContainerStyle={styles.modalScroll}
             keyboardShouldPersistTaps="handled"
           >
@@ -819,8 +851,9 @@ export default function AccountsScreen() {
                 saveLabel={entryKind === 'transfer' ? 'Перевести' : 'Добавить'}
               />
             </View>
-          </ScrollView>
-        </View>
+            </ScrollView>
+          </View>
+        </KeyboardAvoidingView>
       </Modal>
     </Page>
   );
@@ -976,6 +1009,7 @@ const styles = StyleSheet.create({
   errorCard: { backgroundColor: '#FCE8E6', borderRadius: 12, padding: 12, marginBottom: 10 },
   errorText: { color: colors.danger, fontSize: 12, lineHeight: 18 },
   dismiss: { color: colors.accent, fontWeight: '800', marginTop: 7 },
+  modalKeyboard: { flex: 1, justifyContent: 'flex-end' },
   modalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.42)', justifyContent: 'flex-end' },
   modalScroll: { flexGrow: 1, justifyContent: 'flex-end' },
   modalCard: {

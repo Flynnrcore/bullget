@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
+  ScrollView,
   Platform,
   Pressable,
   StyleSheet,
@@ -54,7 +55,13 @@ export function AuthForm({ mode }: AuthFormProps) {
         style={styles.keyboard}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <View style={styles.content}>
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+          automaticallyAdjustKeyboardInsets
+          showsVerticalScrollIndicator={false}
+        >
           <View style={styles.brandMark}>
             <Text style={styles.brandMarkText}>B</Text>
           </View>
@@ -119,7 +126,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               {isSignUp ? 'Войти' : 'Создать аккаунт'}
             </Link>
           </View>
-        </View>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -127,8 +134,8 @@ export function AuthForm({ mode }: AuthFormProps) {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.background },
-  keyboard: { flex: 1, justifyContent: 'center' },
-  content: { paddingHorizontal: 28, paddingVertical: 36 },
+  keyboard: { flex: 1 },
+  content: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 28, paddingVertical: 36 },
   brandMark: {
     width: 52,
     height: 52,
