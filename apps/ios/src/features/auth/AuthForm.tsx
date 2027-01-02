@@ -6,6 +6,7 @@ import {
 import { Link, Redirect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { supabase } from '@/lib/supabase';
+import { getMobileErrorMessage } from '@/lib/getErrorMessage';
 import { useAuth } from '@/providers/AuthProvider';
 import { colors, spacing } from '@/theme';
 
@@ -35,7 +36,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         setNotice('Проверьте почту — отправили письмо для подтверждения регистрации.');
       }
     } catch (caughtError) {
-      setError(caughtError instanceof Error ? caughtError.message : 'Не удалось выполнить запрос.');
+      setError(getMobileErrorMessage(caughtError));
     } finally {
       setSubmitting(false);
     }
