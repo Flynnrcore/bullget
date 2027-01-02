@@ -119,7 +119,6 @@ export default function HistoryScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [revision, setRevision] = useState(0);
 
   const loadData = useCallback(async () => {
     if (!activeHouseholdId) {
@@ -169,7 +168,7 @@ export default function HistoryScreen() {
       setEntries([]);
       setTotalCount(transactionResult.count ?? 0);
     } else {
-      let query = supabase
+      const query = supabase
         .from('finance_activity_log')
         .select(
           'id, entity_type, entity_id, action, actor_id, record_owner_id, visibility, before_data, after_data, created_at, actor:profiles!finance_activity_log_actor_id_fkey(display_name)',
@@ -203,7 +202,7 @@ export default function HistoryScreen() {
     return () => {
       active = false;
     };
-  }, [loadData, revision]);
+  }, [loadData]);
 
   const refresh = useCallback(async () => {
     setRefreshing(true);
