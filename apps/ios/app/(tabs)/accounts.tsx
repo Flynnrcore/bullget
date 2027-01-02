@@ -156,6 +156,8 @@ export default function AccountsScreen() {
 
   useEffect(() => {
     let active = true;
+    // The loader synchronizes React state with the asynchronous Supabase request.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadData().catch((caught: unknown) => {
       if (!active) return;
       setError(getMobileErrorMessage(caught));

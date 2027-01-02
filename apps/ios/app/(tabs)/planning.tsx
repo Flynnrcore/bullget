@@ -29,7 +29,6 @@ type Budget = {
   ends_on: string | null;
 };
 type BudgetCard = Budget & { categoryName: string; spent: number };
-type Account = { currency: string };
 type Summary = {
   currency: string;
   planned: number;
@@ -278,7 +277,8 @@ export default function PlanningScreen() {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
+    // The loader synchronizes React state with the asynchronous Supabase request.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     load()
       .catch((caught: unknown) => {
         if (active) setError(getMobileErrorMessage(caught));
