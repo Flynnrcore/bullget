@@ -214,6 +214,11 @@ export default function HouseholdScreen() {
                 setError(getMobileErrorMessage(archiveError));
                 return;
               }
+              const nextHousehold = households.find((item) => item.id !== householdId);
+              if (nextHousehold) {
+                setHouseholdId(nextHousehold.id);
+                await setActiveHouseholdId(nextHousehold.id);
+              }
               refreshHouseholds();
               setNotice('Бюджет перемещён в архив.');
             })();
