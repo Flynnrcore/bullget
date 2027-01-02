@@ -652,7 +652,7 @@ export default function PlanningScreen() {
         {loading ? <ActivityIndicator color={colors.accent} style={styles.loader} /> : null}
         {!loading && currentCurrencyBudgets.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Text style={styles.emptyTitle}>Лимитов пока нет</Text>
+            <Text style={styles.sectionTitle}>Лимитов пока нет</Text>
             <Text style={styles.hint}>
               Добавьте лимит для категории, чтобы отслеживать расходы в течение периода.
             </Text>
