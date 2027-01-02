@@ -145,6 +145,8 @@ export function ActiveHouseholdProvider({ children }: PropsWithChildren) {
   return <HouseholdContext.Provider value={value}>{children}</HouseholdContext.Provider>;
 }
 
+// Context hooks are intentionally exported alongside their provider.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useActiveHousehold() {
   const context = useContext(HouseholdContext);
   if (!context) throw new Error('useActiveHousehold должен использоваться внутри ActiveHouseholdProvider');
