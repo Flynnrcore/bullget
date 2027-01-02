@@ -71,7 +71,9 @@ export function useOverviewData(householdId: string | null): OverviewData {
           .order('created_at', { ascending: true }),
         supabase
           .from('transactions')
-          .select('id, kind, amount, currency, description, occurred_at, account_id, category:categories(name)')
+          .select(
+            'id, kind, amount, currency, description, occurred_at, account_id, category:categories(name)',
+          )
           .eq('household_id', householdId)
           .gte('occurred_at', toIso(sixMonthsStart))
           .lt('occurred_at', toIso(new Date(now.getFullYear(), now.getMonth() + 1, 1)))
@@ -85,13 +87,17 @@ export function useOverviewData(householdId: string | null): OverviewData {
       if (!active) return;
 
       const accountRows = (accountResult.data ?? []) as AccountRow[];
-      const rawTransactions = (transactionResult.data ?? []) as unknown as Array<TransactionRow & { account_id: string }>;
+      const rawTransactions = (transactionResult.data ?? []) as unknown as Array<
+        TransactionRow & { account_id: string }
+      >;
       const accountNames = new Map(accountRows.map((account) => [account.id, account.name]));
       setAccounts(accountRows);
-      setTransactions(rawTransactions.map(({ account_id, ...transaction }) => ({
-        ...transaction,
-        accountName: accountNames.get(account_id) ?? 'Счёт',
-      })) as OverviewOperation[]);
+      setTransactions(
+        rawTransactions.map(({ account_id, ...transaction }) => ({
+          ...transaction,
+          accountName: accountNames.get(account_id) ?? 'Счёт',
+        })) as OverviewOperation[],
+      );
       setLoading(false);
     };
 
@@ -112,7 +118,11 @@ export function useOverviewData(householdId: string | null): OverviewData {
     const currentStart = monthStart(now);
     const previousStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
     const previousEnd = currentStart;
-    const sumByCurrency = (rows: TransactionRow[], kind: 'income' | 'expense', predicate: (date: Date) => boolean) => {
+    const sumByCurrency = (
+      rows: TransactionRow[],
+      kind: 'income' | 'expense',
+      predicate: (date: Date) => boolean,
+    ) => {
       const totals = new Map<string, number>();
       rows.forEach((row) => {
         if (row.kind !== kind || !predicate(new Date(row.occurred_at))) return;
@@ -127,9 +137,13 @@ export function useOverviewData(householdId: string | null): OverviewData {
 
     const balances = Array.from(currencies, (currency) => ({
       currency,
-      amount: activeAccounts.filter((account) => account.currency === currency)
+      amount: activeAccounts
+        .filter((account) => account.currency === currency)
         .reduce((sum, account) => sum + Number(account.balance), 0),
-    })).filter((item) => item.amount !== 0 || activeAccounts.some((account) => account.currency === item.currency));
+    })).filter(
+      (item) =>
+        item.amount !== 0 || activeAccounts.some((account) => account.currency === item.currency),
+    );
 
     const income = sumByCurrency(transactions, 'income', inCurrentMonth);
     const expenses = sumByCurrency(transactions, 'expense', inCurrentMonth);
@@ -139,12 +153,24 @@ export function useOverviewData(householdId: string | null): OverviewData {
     const chart = Array.from({ length: 6 }, (_, index) => {
       const date = new Date(now.getFullYear(), now.getMonth() - 5 + index, 1);
       const next = new Date(date.getFullYear(), date.getMonth() + 1, 1);
-      const currency = balances[0]?.currency ?? transactions.find((row) => row.kind !== 'transfer')?.currency ?? 'RUB';
-      const rows = transactions.filter((row) => row.currency === currency && new Date(row.occurred_at) >= date && new Date(row.occurred_at) < next);
+      const currency =
+        balances[0]?.currency ??
+        transactions.find((row) => row.kind !== 'transfer')?.currency ??
+        'RUB';
+      const rows = transactions.filter(
+        (row) =>
+          row.currency === currency &&
+          new Date(row.occurred_at) >= date &&
+          new Date(row.occurred_at) < next,
+      );
       return {
         label: date.toLocaleDateString('ru-RU', { month: 'short' }).replace('.', ''),
-        income: rows.filter((row) => row.kind === 'income').reduce((sum, row) => sum + Number(row.amount), 0),
-        expenses: rows.filter((row) => row.kind === 'expense').reduce((sum, row) => sum + Number(row.amount), 0),
+        income: rows
+          .filter((row) => row.kind === 'income')
+          .reduce((sum, row) => sum + Number(row.amount), 0),
+        expenses: rows
+          .filter((row) => row.kind === 'expense')
+          .reduce((sum, row) => sum + Number(row.amount), 0),
         currency,
       };
     });
@@ -159,12 +185,24 @@ export function useOverviewData(householdId: string | null): OverviewData {
     });
     const categories = Array.from(categoryMap, ([name, values]) =>
       Array.from(values, ([currency, amount]) => ({ name, currency, amount })),
-    ).flat().sort((a, b) => b.amount - a.amount).slice(0, 6);
+    )
+      .flat()
+      .sort((a, b) => b.amount - a.amount)
+      .slice(0, 6);
 
     const operations = (transactions as OverviewOperation[]).slice(0, 5);
     return {
-      balances, income, expenses, previousIncome, previousExpenses, chart, categories, operations,
-      loading, error, refresh,
+      balances,
+      income,
+      expenses,
+      previousIncome,
+      previousExpenses,
+      chart,
+      categories,
+      operations,
+      loading,
+      error,
+      refresh,
     };
   }, [accounts, transactions, loading, error, refresh]);
 }
