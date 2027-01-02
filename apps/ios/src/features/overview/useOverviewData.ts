@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { getMobileErrorMessage } from '@/lib/getErrorMessage';
 
 type AccountRow = {
   id: string;
@@ -59,7 +60,6 @@ export function useOverviewData(householdId: string | null): OverviewData {
       setLoading(true);
       setError(null);
       const now = new Date();
-      const currentStart = monthStart(now);
       const previousStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
       const sixMonthsStart = new Date(now.getFullYear(), now.getMonth() - 5, 1);
 
@@ -103,7 +103,7 @@ export function useOverviewData(householdId: string | null): OverviewData {
 
     void load().catch((caught: unknown) => {
       if (!active) return;
-      setError(caught instanceof Error ? caught.message : 'Не удалось загрузить данные обзора.');
+      setError(getMobileErrorMessage(caught));
       setLoading(false);
     });
 

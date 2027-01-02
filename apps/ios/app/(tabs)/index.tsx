@@ -72,7 +72,7 @@ export default function OverviewScreen() {
   }
 
   return (
-    <Page>
+    <Page scroll={false}>
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
