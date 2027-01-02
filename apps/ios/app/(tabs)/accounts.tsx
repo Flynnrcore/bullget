@@ -707,7 +707,8 @@ export default function AccountsScreen() {
                   />
                 </View>
                 <Text style={styles.hint}>
-                  Баланс и валюта не редактируются вручную. Баланс пересчитывается по истории операций.
+                  Баланс и валюта не редактируются вручную. Баланс пересчитывается по истории
+                  операций.
                 </Text>
                 {editingAccount ? (
                   <Pressable
@@ -731,12 +732,7 @@ export default function AccountsScreen() {
         </KeyboardAvoidingView>
       </Modal>
 
-      <Modal
-        visible={showEntry}
-        animationType="slide"
-        transparent
-        onRequestClose={resetEntry}
-      >
+      <Modal visible={showEntry} animationType="slide" transparent onRequestClose={resetEntry}>
         <KeyboardAvoidingView
           style={styles.modalKeyboard}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
