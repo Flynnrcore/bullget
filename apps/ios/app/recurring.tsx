@@ -632,7 +632,9 @@ const styles = StyleSheet.create({
   choiceText: { color: colors.textSecondary, fontSize: 12, fontWeight: '700' },
   choiceTextActive: { color: colors.accent },
   actions: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 9, marginTop: 9 },
-  primaryButton: { alignItems: 'center', justifyContent: 'center',
+  primaryButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: colors.accent,
     borderRadius: 10,
     paddingHorizontal: 15,
@@ -641,7 +643,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   primaryButtonText: { color: '#fff', fontSize: 13, fontWeight: '800' },
-  cancelButton: { minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
+  cancelButton: {
+    minHeight: 44,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   cancelText: { color: colors.textSecondary, fontWeight: '700', fontSize: 13, textAlign: 'center' },
   disabled: { opacity: 0.6 },
   sectionHeader: {

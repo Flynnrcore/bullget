@@ -258,7 +258,11 @@ export default function PlanningScreen() {
         : today >= dayAfterEnd
           ? 0
           : Math.max(1, Math.ceil((dayAfterEnd.getTime() - today.getTime()) / 86400000));
-    const allCurrencies = new Set([...rows.map((item) => item.currency), ...totals.keys(), ...incomeTotals.keys()]);
+    const allCurrencies = new Set([
+      ...rows.map((item) => item.currency),
+      ...totals.keys(),
+      ...incomeTotals.keys(),
+    ]);
     setSummaries(
       [...allCurrencies].sort().map((itemCurrency) => {
         const planned = rows
@@ -628,8 +632,14 @@ export default function PlanningScreen() {
               label="Запланировано"
               value={money(currentSummary?.planned ?? 0, currency)}
             />
-            <SummaryItem label="Доход за период" value={money(currentSummary?.income ?? 0, currency)} />
-            <SummaryItem label="Расходы за период" value={money(currentSummary?.actual ?? 0, currency)} />
+            <SummaryItem
+              label="Доход за период"
+              value={money(currentSummary?.income ?? 0, currency)}
+            />
+            <SummaryItem
+              label="Расходы за период"
+              value={money(currentSummary?.actual ?? 0, currency)}
+            />
             <SummaryItem
               label="Останется после расходов"
               value={money(currentSummary?.net ?? 0, currency)}
@@ -988,8 +998,19 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   formActions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 9 },
-  secondaryButton: { minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
-  secondaryText: { color: colors.textSecondary, fontWeight: '700', fontSize: 12, textAlign: 'center' },
+  secondaryButton: {
+    minHeight: 44,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  secondaryText: {
+    color: colors.textSecondary,
+    fontWeight: '700',
+    fontSize: 12,
+    textAlign: 'center',
+  },
   categoryRow: {
     flexDirection: 'row',
     alignItems: 'center',
