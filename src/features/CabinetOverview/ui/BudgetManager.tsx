@@ -89,6 +89,7 @@ export const BudgetManager = ({ refreshKey, currencies }: BudgetManagerProps) =>
   const [actualExpensesByCurrency, setActualExpensesByCurrency] = useState<Record<string, number>>(
     {},
   );
+  const [actualIncomeByCurrency, setActualIncomeByCurrency] = useState<Record<string, number>>({});
   const [canManageBudgets, setCanManageBudgets] = useState(false);
   const [currency, setCurrency] = useState('RUB');
   const [categoryId, setCategoryId] = useState('');
@@ -147,6 +148,7 @@ export const BudgetManager = ({ refreshKey, currencies }: BudgetManagerProps) =>
     const allCurrencies = new Set([
       ...budgets.map((budget) => budget.currency),
       ...Object.keys(actualExpensesByCurrency),
+      ...Object.keys(actualIncomeByCurrency),
     ]);
     return Array.from(allCurrencies)
       .sort()
@@ -155,16 +157,20 @@ export const BudgetManager = ({ refreshKey, currencies }: BudgetManagerProps) =>
           .filter((budget) => budget.currency === itemCurrency)
           .reduce((sum, budget) => sum + Number(budget.amount_limit), 0);
         const actual = actualExpensesByCurrency[itemCurrency] ?? 0;
+        const income = actualIncomeByCurrency[itemCurrency] ?? 0;
+        const net = income - actual;
         const remaining = planned - actual;
         return {
           currency: itemCurrency,
           planned,
           actual,
+          income,
+          net,
           remaining,
           daily: daysRemaining > 0 ? Math.max(0, remaining) / daysRemaining : 0,
         };
       });
-  }, [budgets, actualExpensesByCurrency, daysRemaining]);
+  }, [budgets, actualExpensesByCurrency, actualIncomeByCurrency, daysRemaining]);
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
@@ -211,7 +217,7 @@ export const BudgetManager = ({ refreshKey, currencies }: BudgetManagerProps) =>
           supabase
             .from('categories')
             .select('id, name, color')
-            .eq('kind', 'expense')
+            .in('kind', ['expense', 'income'])
             .or(`household_id.is.null,household_id.eq.${activeHouseholdId}`)
             .order('name'),
           supabase
@@ -223,7 +229,7 @@ export const BudgetManager = ({ refreshKey, currencies }: BudgetManagerProps) =>
             .eq('ends_on', monthEndText),
           supabase
             .from('transactions')
-            .select('category_id, amount, currency')
+            .select('kind, category_id, amount, currency')
             .eq('household_id', activeHouseholdId)
             .eq('kind', 'expense')
             .gte('occurred_at', periodStartIso)
@@ -263,15 +269,15 @@ export const BudgetManager = ({ refreshKey, currencies }: BudgetManagerProps) =>
         spentByKey.set(key, (spentByKey.get(key) ?? 0) + Number(transaction.amount));
       }
       setCategories(categoryRows);
-      const expensesByCurrency = (transactionResult.data ?? []).reduce<Record<string, number>>(
-        (totals, transaction) => {
-          totals[transaction.currency] =
-            (totals[transaction.currency] ?? 0) + Number(transaction.amount);
-          return totals;
-        },
-        {},
-      );
+      const expensesByCurrency: Record<string, number> = {};
+      const incomeByCurrency: Record<string, number> = {};
+      for (const transaction of transactionResult.data ?? []) {
+        const totals = transaction.kind === 'income' ? incomeByCurrency : expensesByCurrency;
+        totals[transaction.currency] =
+          (totals[transaction.currency] ?? 0) + Number(transaction.amount);
+      }
       setActualExpensesByCurrency(expensesByCurrency);
+      setActualIncomeByCurrency(incomeByCurrency);
       setBudgets(
         visibleBudgets.map((budget) => ({
           ...budget,
@@ -601,9 +607,21 @@ export const BudgetManager = ({ refreshKey, currencies }: BudgetManagerProps) =>
                   <small>Сумма лимитов по категориям</small>
                 </article>
                 <article className="budget-manager__summary-item">
+                  <span className="budget-manager__summary-currency">ДОХОД ЗА ПЕРИОД</span>
+                  <strong>{money(summary.income, summary.currency)}</strong>
+                  <small>Все поступления за выбранный период</small>
+                </article>
+                <article className="budget-manager__summary-item">
                   <span className="budget-manager__summary-currency">ФАКТИЧЕСКИЕ РАСХОДЫ</span>
                   <strong>{money(summary.actual, summary.currency)}</strong>
                   <small>Все расходы за выбранный период</small>
+                </article>
+                <article className="budget-manager__summary-item">
+                  <span className="budget-manager__summary-currency">ОСТАНЕТСЯ ПОСЛЕ РАСХОДОВ</span>
+                  <strong className={summary.net < 0 ? 'is-over' : ''}>
+                    {money(summary.net, summary.currency)}
+                  </strong>
+                  <small>Доходы минус расходы за период</small>
                 </article>
                 <article className="budget-manager__summary-item">
                   <span className="budget-manager__summary-currency">ОСТАТОК ПЛАНА</span>

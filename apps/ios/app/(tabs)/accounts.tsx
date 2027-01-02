@@ -964,7 +964,7 @@ const styles = StyleSheet.create({
   },
   emptyTitle: { color: colors.text, fontSize: 15, fontWeight: '800', marginBottom: 6 },
   muted: { color: colors.textSecondary, fontSize: 12, lineHeight: 18 },
-  primaryButton: {
+  primaryButton: { alignItems: 'center', justifyContent: 'center',
     backgroundColor: colors.accent,
     paddingHorizontal: 16,
     paddingVertical: 13,
@@ -1058,6 +1058,6 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingBottom: 12,
   },
-  cancelButton: { paddingHorizontal: 14, paddingVertical: 12 },
-  cancelText: { color: colors.textSecondary, fontWeight: '700', fontSize: 13 },
+  cancelButton: { minHeight: 44, paddingHorizontal: 14, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
+  cancelText: { color: colors.textSecondary, fontWeight: '700', fontSize: 13, textAlign: 'center' },
 });

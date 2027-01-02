@@ -33,6 +33,8 @@ type Summary = {
   currency: string;
   planned: number;
   actual: number;
+  income: number;
+  net: number;
   remaining: number;
   daily: number;
 };
@@ -167,7 +169,7 @@ export default function PlanningScreen() {
       supabase
         .from('categories')
         .select('id, name, color, household_id')
-        .eq('kind', 'expense')
+        .in('kind', ['expense', 'income'])
         .or(`household_id.is.null,household_id.eq.${activeHouseholdId}`)
         .order('name'),
       supabase
@@ -179,7 +181,7 @@ export default function PlanningScreen() {
         .eq('ends_on', range.end),
       supabase
         .from('transactions')
-        .select('category_id, amount, currency')
+        .select('kind, category_id, amount, currency')
         .eq('household_id', activeHouseholdId)
         .eq('kind', 'expense')
         .gte('occurred_at', startIso)
@@ -227,10 +229,12 @@ export default function PlanningScreen() {
     const categoryRows = (categoryResult.data ?? []) as Category[];
     const spent = new Map<string, number>();
     const totals = new Map<string, number>();
+    const incomeTotals = new Map<string, number>();
     for (const transaction of transactionResult.data ?? []) {
       const amount = Number(transaction.amount);
-      totals.set(transaction.currency, (totals.get(transaction.currency) ?? 0) + amount);
-      if (transaction.category_id) {
+      const target = transaction.kind === 'income' ? incomeTotals : totals;
+      target.set(transaction.currency, (target.get(transaction.currency) ?? 0) + amount);
+      if (transaction.kind === 'expense' && transaction.category_id) {
         const key = `${transaction.category_id}:${transaction.currency}`;
         spent.set(key, (spent.get(key) ?? 0) + amount);
       }
@@ -254,18 +258,22 @@ export default function PlanningScreen() {
         : today >= dayAfterEnd
           ? 0
           : Math.max(1, Math.ceil((dayAfterEnd.getTime() - today.getTime()) / 86400000));
-    const allCurrencies = new Set([...rows.map((item) => item.currency), ...totals.keys()]);
+    const allCurrencies = new Set([...rows.map((item) => item.currency), ...totals.keys(), ...incomeTotals.keys()]);
     setSummaries(
       [...allCurrencies].sort().map((itemCurrency) => {
         const planned = rows
           .filter((item) => item.currency === itemCurrency)
           .reduce((sum, item) => sum + Number(item.amount_limit), 0);
         const actual = totals.get(itemCurrency) ?? 0;
+        const income = incomeTotals.get(itemCurrency) ?? 0;
+        const net = income - actual;
         const remaining = planned - actual;
         return {
           currency: itemCurrency,
           planned,
           actual,
+          income,
+          net,
           remaining,
           daily: daysRemaining ? Math.max(0, remaining) / daysRemaining : 0,
         };
@@ -620,7 +628,13 @@ export default function PlanningScreen() {
               label="Запланировано"
               value={money(currentSummary?.planned ?? 0, currency)}
             />
-            <SummaryItem label="Потрачено" value={money(currentSummary?.actual ?? 0, currency)} />
+            <SummaryItem label="Доход за период" value={money(currentSummary?.income ?? 0, currency)} />
+            <SummaryItem label="Расходы за период" value={money(currentSummary?.actual ?? 0, currency)} />
+            <SummaryItem
+              label="Останется после расходов"
+              value={money(currentSummary?.net ?? 0, currency)}
+              emphasis={!!currentSummary && currentSummary.net < 0}
+            />
             <SummaryItem
               label="Остаток"
               value={remainingLabel}
@@ -935,7 +949,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   summaryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 14 },
-  summaryItem: { width: '46%', gap: 4 },
+  summaryItem: { flexGrow: 1, flexBasis: '44%', minWidth: 130, gap: 4 },
   summaryValue: { color: colors.text, fontSize: 15, fontWeight: '800' },
   budgetCard: {
     backgroundColor: colors.surface,
@@ -974,8 +988,8 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   formActions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 9 },
-  secondaryButton: { paddingHorizontal: 12, paddingVertical: 10 },
-  secondaryText: { color: colors.textSecondary, fontWeight: '700', fontSize: 12 },
+  secondaryButton: { minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
+  secondaryText: { color: colors.textSecondary, fontWeight: '700', fontSize: 12, textAlign: 'center' },
   categoryRow: {
     flexDirection: 'row',
     alignItems: 'center',
