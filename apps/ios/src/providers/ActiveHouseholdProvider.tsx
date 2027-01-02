@@ -1,5 +1,11 @@
 import {
-  createContext, useCallback, useContext, useEffect, useMemo, useState, type PropsWithChildren,
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type PropsWithChildren,
 } from 'react';
 import * as SecureStore from 'expo-secure-store';
 import { useAuth } from '@/providers/AuthProvider';
@@ -73,10 +79,7 @@ export function ActiveHouseholdProvider({ children }: PropsWithChildren) {
 
         const householdIds = rows.map((row) => row.household_id);
         const { data: householdRows, error: householdError } = householdIds.length
-          ? await supabase
-              .from('households')
-              .select('id, name, is_archived')
-              .in('id', householdIds)
+          ? await supabase.from('households').select('id, name, is_archived').in('id', householdIds)
           : { data: [], error: null };
 
         if (householdError) throw householdError;
@@ -101,9 +104,7 @@ export function ActiveHouseholdProvider({ children }: PropsWithChildren) {
 
         setHouseholds(options);
         setActiveId(
-          options.some((item) => item.id === savedId)
-            ? savedId
-            : (options[0]?.id ?? null),
+          options.some((item) => item.id === savedId) ? savedId : (options[0]?.id ?? null),
         );
       } catch (caughtError) {
         if (!isMounted) return;
@@ -122,25 +123,38 @@ export function ActiveHouseholdProvider({ children }: PropsWithChildren) {
     };
   }, [user, revision]);
 
-  const setActiveHouseholdId = useCallback(async (id: string) => {
-    if (!user || !households.some((household) => household.id === id)) return;
-    await SecureStore.setItemAsync(`bullget.active-household.${user.id}`, id);
-    setActiveId(id);
-  }, [households, user]);
+  const setActiveHouseholdId = useCallback(
+    async (id: string) => {
+      if (!user || !households.some((household) => household.id === id)) return;
+      await SecureStore.setItemAsync(`bullget.active-household.${user.id}`, id);
+      setActiveId(id);
+    },
+    [households, user],
+  );
 
   const refreshHouseholds = useCallback(() => setRevision((value) => value + 1), []);
   const activeHousehold = households.find((item) => item.id === activeHouseholdId) ?? null;
 
-  const value = useMemo(() => ({
-    households,
-    activeHouseholdId,
-    activeHousehold,
-    loading,
-    error,
-    setActiveHouseholdId,
-    refreshHouseholds,
-  }), [households, activeHouseholdId, activeHousehold, loading, error,
-    setActiveHouseholdId, refreshHouseholds]);
+  const value = useMemo(
+    () => ({
+      households,
+      activeHouseholdId,
+      activeHousehold,
+      loading,
+      error,
+      setActiveHouseholdId,
+      refreshHouseholds,
+    }),
+    [
+      households,
+      activeHouseholdId,
+      activeHousehold,
+      loading,
+      error,
+      setActiveHouseholdId,
+      refreshHouseholds,
+    ],
+  );
 
   return <HouseholdContext.Provider value={value}>{children}</HouseholdContext.Provider>;
 }
@@ -149,6 +163,7 @@ export function ActiveHouseholdProvider({ children }: PropsWithChildren) {
 // eslint-disable-next-line react-refresh/only-export-components
 export function useActiveHousehold() {
   const context = useContext(HouseholdContext);
-  if (!context) throw new Error('useActiveHousehold должен использоваться внутри ActiveHouseholdProvider');
+  if (!context)
+    throw new Error('useActiveHousehold должен использоваться внутри ActiveHouseholdProvider');
   return context;
 }
