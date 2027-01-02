@@ -116,6 +116,8 @@ export default function GoalsScreen() {
 
   useEffect(() => {
     let active = true;
+    // Async loader owns loading and result state; updates follow the network response.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadData()
       .catch((caught: unknown) => {
         if (active) setError(getMobileErrorMessage(caught));
