@@ -34,7 +34,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -u
-            git commit -m "style: apply ESLint autofixes [skip ci]"
+            git commit -m "Стиль: применены автоматические исправления ESLint [skip ci]"
             git push
           fi
       - name: Run ESLint
