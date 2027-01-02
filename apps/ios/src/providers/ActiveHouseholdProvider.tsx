@@ -125,11 +125,11 @@ export function ActiveHouseholdProvider({ children }: PropsWithChildren) {
 
   const setActiveHouseholdId = useCallback(
     async (id: string) => {
-      if (!user || !households.some((household) => household.id === id)) return;
+      if (!user || !id.trim()) return;
       await SecureStore.setItemAsync(`bullget.active-household.${user.id}`, id);
       setActiveId(id);
     },
-    [households, user],
+    [user],
   );
 
   const refreshHouseholds = useCallback(() => setRevision((value) => value + 1), []);
