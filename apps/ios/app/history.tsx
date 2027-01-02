@@ -47,6 +47,11 @@ const localDate = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 const today = new Date();
 const firstOfMonth = localDate(new Date(today.getFullYear(), today.getMonth(), 1));
+const isValidDate = (value: string) => {
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00`);
+  return !Number.isNaN(parsed.getTime()) && localDate(parsed) === value;
+};
 const dateIso = (value: string) => new Date(`${value}T00:00:00`).toISOString();
 const nextDateIso = (value: string) => {
   const date = new Date(`${value}T00:00:00`);
@@ -127,6 +132,14 @@ export default function HistoryScreen() {
     }
     setLoading(true);
     setError(null);
+    if (!isValidDate(startDate) || !isValidDate(endDate) || endDate < startDate) {
+      setTransactions([]);
+      setEntries([]);
+      setTotalCount(0);
+      setError('Проверьте даты периода. Используйте формат ГГГГ-ММ-ДД.');
+      setLoading(false);
+      return;
+    }
     const from = dateIso(startDate);
     const until = nextDateIso(endDate);
     if (mode === 'operations') {
