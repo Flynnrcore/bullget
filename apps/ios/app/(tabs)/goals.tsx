@@ -73,6 +73,7 @@ export default function GoalsScreen() {
       setLoading(false);
       return;
     }
+    setLoading(true);
     setError(null);
     const [membershipResult, goalsResult, accountsResult] = await Promise.all([
       supabase
@@ -115,7 +116,6 @@ export default function GoalsScreen() {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
     void loadData()
       .catch((caught: unknown) => {
         if (active) setError(getMobileErrorMessage(caught));
