@@ -156,7 +156,6 @@ export default function AccountsScreen() {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
     loadData().catch((caught: unknown) => {
       if (!active) return;
       setError(getMobileErrorMessage(caught));
