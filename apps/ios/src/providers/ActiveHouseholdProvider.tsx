@@ -95,7 +95,7 @@ export function ActiveHouseholdProvider({ children }: PropsWithChildren) {
             role: row.role as HouseholdOption['role'],
           }));
 
-        const storageKey = `bullget:active-household:${user.id}`;
+        const storageKey = `bullget.active-household.${user.id}`;
         const savedId = await SecureStore.getItemAsync(storageKey);
         if (!isMounted) return;
 
@@ -124,7 +124,7 @@ export function ActiveHouseholdProvider({ children }: PropsWithChildren) {
 
   const setActiveHouseholdId = useCallback(async (id: string) => {
     if (!user || !households.some((household) => household.id === id)) return;
-    await SecureStore.setItemAsync(`bullget:active-household:${user.id}`, id);
+    await SecureStore.setItemAsync(`bullget.active-household.${user.id}`, id);
     setActiveId(id);
   }, [households, user]);
 
